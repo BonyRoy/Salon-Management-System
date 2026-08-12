@@ -56,7 +56,7 @@ const services = [
     starting: true,
     icon: 'botox',
   },
-] as const;
+];
 
 const comboIncludes = [
   { label: 'Temporary Nail Extensions (Hands)', icon: 'nails' },
