@@ -1,0 +1,79 @@
+:root {
+  --bg-cream: #faf6f2;
+  --bg-navbar: #efe6dc;
+  --bg-menu: #f3ebe3;
+  --bg-why: #f7efe9;
+  --bg-card: #e9e1d8;
+  --accent-pink: #e39498;
+  --accent-green: #6d725e;
+  --text-main: #4a3a2d;
+  --text-muted: #6b5e52;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Montserrat', system-ui, sans-serif;
+  --font-script: 'Dancing Script', cursive;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1.75rem;
+  border: none;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background-color: var(--accent-green);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #5c614f;
+}
+
+.btn-secondary {
+  background-color: var(--accent-pink);
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background-color: #d48186;
+}
