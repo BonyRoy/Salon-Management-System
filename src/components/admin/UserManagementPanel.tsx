@@ -4,6 +4,7 @@ import ConfirmModal from './user-management/ConfirmModal';
 import EmployeeForm from './user-management/EmployeeForm';
 import EmployeeTable from './user-management/EmployeeTable';
 import type { Employee, EmployeeFormValues } from './user-management/types';
+import { getInitialEmployees } from '../../data/sampleData';
 import { useScrollToEditOnMobile } from './useScrollToEditOnMobile';
 import './user-management/UserManagement.css';
 
@@ -18,7 +19,7 @@ const createId = () =>
     : `emp-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
 const UserManagementPanel = () => {
-  const [employees, setEmployees] = useState<Employee[]>([]);
+  const [employees, setEmployees] = useState<Employee[]>(() => getInitialEmployees());
   const [editing, setEditing] = useState<Employee | null>(null);
   const [pending, setPending] = useState<PendingAction>(null);
   const formSectionRef = useRef<HTMLElement>(null);

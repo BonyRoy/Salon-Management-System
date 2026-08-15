@@ -18,10 +18,11 @@ const DEFAULT_USERS: Record<string, { password: string; displayName: string }> =
 };
 
 const STORAGE_KEY = 'kmn-admin-auth';
+const REMEMBER_KEY = 'kmn-admin-remember';
 
 const readStoredUser = (): AdminUser | null => {
   try {
-    const raw = sessionStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) ?? sessionStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as AdminUser;
     if (!parsed?.username) return null;
@@ -33,7 +34,11 @@ const readStoredUser = (): AdminUser | null => {
 
 type AdminAuthContextValue = {
   user: AdminUser | null;
-  login: (username: string, password: string) => { ok: true } | { ok: false; message: string };
+  login: (
+    username: string,
+    password: string,
+    rememberMe?: boolean,
+  ) => { ok: true } | { ok: false; message: string };
   logout: () => void;
 };
 
@@ -42,7 +47,7 @@ const AdminAuthContext = createContext<AdminAuthContextValue | null>(null);
 export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<AdminUser | null>(() => readStoredUser());
 
-  const login = useCallback((username: string, password: string) => {
+  const login = useCallback((username: string, password: string, rememberMe = false) => {
     const key = username.trim().toLowerCase();
     const match = DEFAULT_USERS[key];
 
@@ -51,13 +56,26 @@ export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
     }
 
     const nextUser = { username: key, displayName: match.displayName };
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(nextUser));
+    const payload = JSON.stringify(nextUser);
+
+    sessionStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY);
+
+    if (rememberMe) {
+      localStorage.setItem(STORAGE_KEY, payload);
+      localStorage.setItem(REMEMBER_KEY, '1');
+    } else {
+      sessionStorage.setItem(STORAGE_KEY, payload);
+      localStorage.removeItem(REMEMBER_KEY);
+    }
+
     setUser(nextUser);
     return { ok: true as const };
   }, []);
 
   const logout = useCallback(() => {
     sessionStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY);
     setUser(null);
   }, []);
 
@@ -82,3 +100,5 @@ export const useAdminAuth = () => {
   }
   return context;
 };
+
+export const wasRememberMeEnabled = () => localStorage.getItem(REMEMBER_KEY) === '1';

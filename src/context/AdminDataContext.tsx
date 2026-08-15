@@ -4,6 +4,7 @@ import type {
   RegistryEntry,
   RegistryFormValues,
 } from '../components/admin/customer-management/types';
+import { getInitialRegistryEntries } from '../data/sampleData';
 
 export type AdminDataState = {
   registryEntries: RegistryEntry[];
@@ -17,9 +18,9 @@ export type AdminDataAction =
     }
   | { type: 'DELETE_REGISTRY_ENTRY'; payload: { id: string } };
 
-const initialState: AdminDataState = {
-  registryEntries: [],
-};
+const createInitialState = (): AdminDataState => ({
+  registryEntries: getInitialRegistryEntries(),
+});
 
 const createId = (prefix: string) =>
   typeof crypto !== 'undefined' && 'randomUUID' in crypto
@@ -68,7 +69,7 @@ type AdminDataContextValue = {
 const AdminDataContext = createContext<AdminDataContextValue | null>(null);
 
 export const AdminDataProvider = ({ children }: { children: ReactNode }) => {
-  const [state, dispatch] = useReducer(adminDataReducer, initialState);
+  const [state, dispatch] = useReducer(adminDataReducer, undefined, createInitialState);
 
   const value = useMemo<AdminDataContextValue>(() => {
     const addRegistryEntry = (values: RegistryFormValues) => {

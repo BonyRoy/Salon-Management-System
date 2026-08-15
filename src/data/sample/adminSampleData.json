@@ -1,0 +1,270 @@
+{
+  "services": {
+    "plans": [
+      {
+        "id": "svc-1",
+        "name": "Gel Polish (Hands)",
+        "oldPrice": "₹999",
+        "price": "₹599",
+        "tone": "green",
+        "starting": false,
+        "icon": "polish"
+      },
+      {
+        "id": "svc-2",
+        "name": "Gel Polish (Feet)",
+        "oldPrice": "₹1,199",
+        "price": "₹699",
+        "tone": "green",
+        "starting": false,
+        "icon": "feet"
+      },
+      {
+        "id": "svc-3",
+        "name": "Temporary Nail Ext.",
+        "oldPrice": "₹1,499",
+        "price": "₹999",
+        "tone": "green",
+        "starting": false,
+        "icon": "nails"
+      },
+      {
+        "id": "svc-4",
+        "name": "Clean-up",
+        "oldPrice": "₹799",
+        "price": "₹499",
+        "tone": "pink",
+        "starting": true,
+        "icon": "cleanup"
+      },
+      {
+        "id": "svc-5",
+        "name": "Hair Spa",
+        "oldPrice": "₹1,299",
+        "price": "₹899",
+        "tone": "pink",
+        "starting": true,
+        "icon": "spa"
+      },
+      {
+        "id": "svc-6",
+        "name": "Hair Smoothening",
+        "oldPrice": "₹4,999",
+        "price": "₹2,999",
+        "tone": "green",
+        "starting": false,
+        "icon": "smooth"
+      },
+      {
+        "id": "svc-7",
+        "name": "Hair Botox",
+        "oldPrice": "₹5,999",
+        "price": "₹3,499",
+        "tone": "pink",
+        "starting": true,
+        "icon": "botox"
+      }
+    ],
+    "banners": [
+      {
+        "id": "ban-1",
+        "imageUrl": "/carosoul/IMG_9195.jpg",
+        "label": "Offer 1"
+      },
+      {
+        "id": "ban-2",
+        "imageUrl": "/carosoul/IMG_9197.jpg",
+        "label": "Offer 2"
+      },
+      {
+        "id": "ban-3",
+        "imageUrl": "/carosoul/IMG_9198.jpg",
+        "label": "Offer 3"
+      }
+    ],
+    "exclusive": {
+      "eyebrow": "Exclusive",
+      "title": "Nails Combo",
+      "price": "₹ 1,199/-",
+      "includes": [
+        {
+          "id": "inc-1",
+          "label": "Temporary Nail Extensions (Hands)",
+          "icon": "nails"
+        },
+        {
+          "id": "inc-2",
+          "label": "Cuticle Care & Nail Shaping",
+          "icon": "cleanup"
+        },
+        {
+          "id": "inc-3",
+          "label": "2 Fingers Cat Eye",
+          "icon": "polish"
+        },
+        {
+          "id": "inc-4",
+          "label": "Chrome / Glitter Accent",
+          "icon": "feet"
+        },
+        {
+          "id": "inc-5",
+          "label": "Hand Massage Finish",
+          "icon": "spa"
+        }
+      ]
+    }
+  },
+  "registry": [
+    {
+      "id": "reg-1",
+      "name": "Aisha Khan",
+      "phone": "9876543210",
+      "email": "aisha.khan@email.com",
+      "visitDate": "2026-08-14",
+      "visitType": "service",
+      "activity": "Gel Polish (Hands)",
+      "amountSpent": 599,
+      "rating": 5,
+      "enquiry": ""
+    },
+    {
+      "id": "reg-2",
+      "name": "Meera Shah",
+      "phone": "9123456780",
+      "email": "meera.shah@email.com",
+      "visitDate": "2026-08-13",
+      "visitType": "service",
+      "activity": "Hair Spa",
+      "amountSpent": 899,
+      "rating": 4,
+      "enquiry": ""
+    },
+    {
+      "id": "reg-3",
+      "name": "Riya Patel",
+      "phone": "9988776655",
+      "email": "riya.patel@email.com",
+      "visitDate": "2026-08-13",
+      "visitType": "enquiry",
+      "activity": "",
+      "amountSpent": 0,
+      "rating": 0,
+      "enquiry": "Asked about nail extensions pricing"
+    },
+    {
+      "id": "reg-4",
+      "name": "Aisha Khan",
+      "phone": "9876543210",
+      "email": "aisha.khan@email.com",
+      "visitDate": "2026-08-10",
+      "visitType": "service",
+      "activity": "Nails Combo",
+      "amountSpent": 1199,
+      "rating": 5,
+      "enquiry": ""
+    },
+    {
+      "id": "reg-5",
+      "name": "Sneha Iyer",
+      "phone": "9090909090",
+      "email": "sneha.iyer@email.com",
+      "visitDate": "2026-08-09",
+      "visitType": "service",
+      "activity": "Gel Polish (Feet)",
+      "amountSpent": 699,
+      "rating": 4,
+      "enquiry": ""
+    },
+    {
+      "id": "reg-6",
+      "name": "Priya Nair",
+      "phone": "9811122233",
+      "email": "priya.nair@email.com",
+      "visitDate": "2026-08-08",
+      "visitType": "enquiry",
+      "activity": "",
+      "amountSpent": 0,
+      "rating": 0,
+      "enquiry": "Interested in hair smoothening packages"
+    },
+    {
+      "id": "reg-7",
+      "name": "Meera Shah",
+      "phone": "9123456780",
+      "email": "meera.shah@email.com",
+      "visitDate": "2026-08-07",
+      "visitType": "service",
+      "activity": "Clean-up",
+      "amountSpent": 499,
+      "rating": 5,
+      "enquiry": ""
+    },
+    {
+      "id": "reg-8",
+      "name": "Ananya Gupta",
+      "phone": "9765432109",
+      "email": "ananya.gupta@email.com",
+      "visitDate": "2026-08-06",
+      "visitType": "service",
+      "activity": "Hair Botox",
+      "amountSpent": 3499,
+      "rating": 5,
+      "enquiry": ""
+    },
+    {
+      "id": "reg-9",
+      "name": "Kavya Reddy",
+      "phone": "9654321098",
+      "email": "kavya.reddy@email.com",
+      "visitDate": "2026-08-05",
+      "visitType": "service",
+      "activity": "Temporary Nail Ext.",
+      "amountSpent": 999,
+      "rating": 3,
+      "enquiry": ""
+    },
+    {
+      "id": "reg-10",
+      "name": "Sneha Iyer",
+      "phone": "9090909090",
+      "email": "sneha.iyer@email.com",
+      "visitDate": "2026-08-04",
+      "visitType": "enquiry",
+      "activity": "",
+      "amountSpent": 0,
+      "rating": 0,
+      "enquiry": "Wanted weekend slot for gel polish"
+    }
+  ],
+  "employees": [
+    {
+      "id": "emp-1",
+      "name": "Siddhant",
+      "email": "siddhant@kissmynails.com",
+      "phone": "9000000001",
+      "role": "owner"
+    },
+    {
+      "id": "emp-2",
+      "name": "Nidhi",
+      "email": "nidhi@kissmynails.com",
+      "phone": "9000000002",
+      "role": "store_manager"
+    },
+    {
+      "id": "emp-3",
+      "name": "Pooja Sharma",
+      "email": "pooja@kissmynails.com",
+      "phone": "9000000003",
+      "role": "staff"
+    },
+    {
+      "id": "emp-4",
+      "name": "Neha Verma",
+      "email": "neha@kissmynails.com",
+      "phone": "9000000004",
+      "role": "staff"
+    }
+  ]
+}

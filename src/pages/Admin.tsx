@@ -3,41 +3,87 @@ import type { CSSProperties, ReactNode } from 'react';
 import { AdminAuthProvider, useAdminAuth } from '../context/AdminAuthContext';
 import { AdminDataProvider } from '../context/AdminDataContext';
 import AdminLogin from '../components/admin/AdminLogin';
+import ConfirmModal from '../components/admin/user-management/ConfirmModal';
 import ServicesPanel from '../components/admin/ServicesPanel';
 import BusinessAnalysisPanel from '../components/admin/BusinessAnalysisPanel';
 import CustomerManagementPanel from '../components/admin/CustomerManagementPanel';
 import UserManagementPanel from '../components/admin/UserManagementPanel';
 import './Admin.css';
 
+const getGreeting = (date: Date) => {
+  const hour = date.getHours();
+  if (hour >= 5 && hour < 12) return 'Good Morning';
+  if (hour >= 12 && hour < 17) return 'Good Afternoon';
+  if (hour >= 17 && hour < 21) return 'Good Evening';
+  return 'Good Night';
+};
+
+const getMeridiem = (date: Date) => (date.getHours() >= 12 ? 'PM' : 'AM');
+
+const formatDigitalTime = (date: Date) => {
+  const hours24 = date.getHours();
+  const hours12 = hours24 % 12 || 12;
+  const minutes = String(date.getMinutes()).padStart(2, '0');
+  return `${hours12}:${minutes}`;
+};
+
+const CartoonClock = ({ date }: { date: Date }) => {
+  const time = formatDigitalTime(date);
+  const meridiem = getMeridiem(date);
+
+  return (
+    <time
+      className="admin-clock"
+      dateTime={date.toISOString()}
+      title={`${time} ${meridiem}`}
+      aria-label={`${time} ${meridiem}`}
+      aria-live="polite"
+    >
+      <span className="admin-clock-bell admin-clock-bell--left" aria-hidden="true" />
+      <span className="admin-clock-bell admin-clock-bell--right" aria-hidden="true" />
+      <span className="admin-clock-button" aria-hidden="true" />
+      <span className="admin-clock-screen">
+        <span className="admin-clock-digits">{time}</span>
+        <span className="admin-clock-meridiem">{meridiem}</span>
+      </span>
+    </time>
+  );
+};
+
 const tiles = [
   {
     id: 'services',
     title: 'Services',
     subtitle: 'Manage price list',
+    image: '/admin/admin-tile-services.png',
     panel: <ServicesPanel />,
   },
   {
     id: 'analysis',
     title: 'Business Analysis',
     subtitle: 'Charts & insights',
+    image: '/admin/admin-tile-analysis.png',
     panel: <BusinessAnalysisPanel />,
   },
   {
     id: 'customers',
     title: 'Customer Management',
     subtitle: 'Visit registry & ratings',
+    image: '/admin/admin-tile-customers.png',
     panel: <CustomerManagementPanel />,
   },
   {
     id: 'users',
     title: 'User Management',
     subtitle: 'Accounts & access',
+    image: '/admin/admin-tile-users.png',
     panel: <UserManagementPanel />,
   },
 ] as const satisfies ReadonlyArray<{
   id: string;
   title: string;
   subtitle: string;
+  image: string;
   panel: ReactNode;
 }>;
 
@@ -134,6 +180,13 @@ const AdminDashboard = () => {
 
   const isExpandedView = phase === 'open' || phase === 'closing';
   const { user, logout } = useAdminAuth();
+  const [now, setNow] = useState(() => new Date());
+  const [logoutOpen, setLogoutOpen] = useState(false);
+
+  useEffect(() => {
+    const tick = window.setInterval(() => setNow(new Date()), 15_000);
+    return () => window.clearInterval(tick);
+  }, []);
 
   if (!user) {
     return <AdminLogin />;
@@ -142,6 +195,21 @@ const AdminDashboard = () => {
   return (
     <AdminDataProvider>
       <div className={`admin ${isExpandedView ? 'admin--expanded' : ''}`}>
+        {!isExpandedView ? (
+          <div className="admin-decor" aria-hidden="true">
+            <img
+              src="/decor-leaf-3.png"
+              alt=""
+              className="admin-decor-img admin-decor-img--3"
+            />
+            <img
+              src="/decor-leaf-2.png"
+              alt=""
+              className="admin-decor-img admin-decor-img--2"
+            />
+          </div>
+        ) : null}
+
         <header className="admin-topbar">
           {isExpandedView ? (
             <button
@@ -154,10 +222,16 @@ const AdminDashboard = () => {
             </button>
           ) : (
             <div className="admin-topbar-row">
-              <h1 className="admin-heading">Admin</h1>
-              <div className="admin-user-chip">
-                <span>{user.displayName}</span>
-                <button type="button" className="admin-logout" onClick={logout}>
+              <h1 className="admin-heading">
+                {getGreeting(now)}, {user.displayName}
+              </h1>
+              <div className="admin-topbar-actions">
+                <CartoonClock date={now} />
+                <button
+                  type="button"
+                  className="admin-logout"
+                  onClick={() => setLogoutOpen(true)}
+                >
                   Logout
                 </button>
               </div>
@@ -180,7 +254,12 @@ const AdminDashboard = () => {
               >
                 <div
                   className={`admin-tile ${isActive ? 'admin-tile--expanded' : ''}`}
-                  style={isActive ? animStyle : undefined}
+                  style={
+                    {
+                      ...(isActive ? animStyle : undefined),
+                      '--tile-image': `url(${tile.image})`,
+                    } as CSSProperties
+                  }
                   onClick={() => {
                     if (!isExpandedView) expand(tile.id);
                   }}
@@ -213,6 +292,20 @@ const AdminDashboard = () => {
             );
           })}
         </div>
+
+        <ConfirmModal
+          open={logoutOpen}
+          title="Log out?"
+          message="Are you sure you want to log out of the admin dashboard?"
+          confirmLabel="Logout"
+          cancelLabel="Stay"
+          tone="danger"
+          onCancel={() => setLogoutOpen(false)}
+          onConfirm={() => {
+            setLogoutOpen(false);
+            logout();
+          }}
+        />
       </div>
     </AdminDataProvider>
   );

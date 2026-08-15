@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { toast } from 'react-toastify';
-import { useAdminAuth } from '../../context/AdminAuthContext';
+import { useAdminAuth, wasRememberMeEnabled } from '../../context/AdminAuthContext';
 import './AdminLogin.css';
 
 const AdminLogin = () => {
@@ -9,10 +9,11 @@ const AdminLogin = () => {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(() => wasRememberMeEnabled());
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const result = login(username, password);
+    const result = login(username, password, rememberMe);
     if (!result.ok) {
       toast.error(result.message);
       return;
@@ -59,6 +60,15 @@ const AdminLogin = () => {
                 {showPassword ? 'Hide' : 'Show'}
               </button>
             </div>
+          </label>
+
+          <label className="admin-login-remember">
+            <input
+              type="checkbox"
+              checked={rememberMe}
+              onChange={(event) => setRememberMe(event.target.checked)}
+            />
+            <span>Remember me</span>
           </label>
 
           <button type="submit" className="btn btn-primary admin-login-submit">

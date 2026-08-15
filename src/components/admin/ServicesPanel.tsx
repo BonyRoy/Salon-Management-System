@@ -7,9 +7,6 @@ import FormModal from './services-management/FormModal';
 import ServicePlanForm from './services-management/ServicePlanForm';
 import ServicePlanTable from './services-management/ServicePlanTable';
 import {
-  INITIAL_BANNERS,
-  INITIAL_EXCLUSIVE,
-  INITIAL_SERVICE_PLANS,
   createId,
 } from './services-management/types';
 import type {
@@ -18,6 +15,11 @@ import type {
   ServicePlan,
   ServicePlanFormValues,
 } from './services-management/types';
+import {
+  getInitialBanners,
+  getInitialExclusive,
+  getInitialServicePlans,
+} from '../../data/sampleData';
 import './user-management/UserManagement.css';
 import './services-management/ServicesManagement.css';
 
@@ -27,9 +29,9 @@ type PendingAction =
   | null;
 
 const ServicesPanel = () => {
-  const [plans, setPlans] = useState<ServicePlan[]>(INITIAL_SERVICE_PLANS);
-  const [banners, setBanners] = useState<BannerSlide[]>(INITIAL_BANNERS);
-  const [exclusive, setExclusive] = useState<ExclusiveCard>(INITIAL_EXCLUSIVE);
+  const [plans, setPlans] = useState<ServicePlan[]>(() => getInitialServicePlans());
+  const [banners, setBanners] = useState<BannerSlide[]>(() => getInitialBanners());
+  const [exclusive, setExclusive] = useState<ExclusiveCard>(() => getInitialExclusive());
 
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState<ServicePlan | null>(null);
