@@ -1,0 +1,157 @@
+.cm-icard-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(45, 35, 28, 0.45);
+  backdrop-filter: blur(5px);
+}
+
+.cm-icard {
+  position: relative;
+  width: min(100%, 22.5rem);
+  border-radius: 1.25rem;
+  background: linear-gradient(165deg, #fffdf9 0%, #f4ebe3 100%);
+  box-shadow: 0 22px 48px rgba(45, 35, 28, 0.22);
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--text-main) 10%, transparent);
+}
+
+.cm-icard-close {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-main);
+  cursor: pointer;
+}
+
+.cm-icard-band {
+  padding: 1.15rem 1.25rem 1rem;
+  background: linear-gradient(120deg, var(--accent-green) 0%, #848b74 100%);
+  color: #fff;
+}
+
+.cm-icard-brand {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cm-icard-tag {
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+
+.cm-icard-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.35rem 1.25rem 1.4rem;
+  text-align: center;
+}
+
+.cm-icard-avatar {
+  display: grid;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  margin-top: -0.25rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent-pink) 22%, #fff);
+  color: #9a5a5f;
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  letter-spacing: 0.06em;
+  border: 3px solid #fff;
+  box-shadow: 0 8px 18px rgba(74, 58, 45, 0.12);
+}
+
+.cm-icard-name {
+  font-size: 1.25rem;
+  letter-spacing: 0.04em;
+}
+
+.cm-icard-details {
+  width: 100%;
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.15rem 0 0.35rem;
+}
+
+.cm-icard-details > div {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 0.7rem;
+  background: rgba(255, 255, 255, 0.7);
+  text-align: left;
+}
+
+.cm-icard-details dt {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.cm-icard-details dd {
+  margin: 0;
+  color: var(--text-main);
+  font-size: 0.92rem;
+  word-break: break-word;
+}
+
+.cm-icard-stats {
+  width: 100%;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.cm-icard-stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.8rem;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--text-main) 8%, transparent);
+  text-align: left;
+}
+
+.cm-icard-stat-label {
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cm-icard-stat-value {
+  color: var(--accent-green);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.cm-icard-stat-rating {
+  color: #c4a15a;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
